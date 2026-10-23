@@ -40,6 +40,7 @@
   import { getAlbumActions, getAlbumAssetsActions, isAlbumEditor, isAlbumOwner } from '#lib/services/album.service.ts';
   import { getGlobalActions } from '#lib/services/app.service.ts';
   import { getAssetBulkActions } from '#lib/services/asset.service.ts';
+  import { AlbumPageView, setAlbumPageView } from '#lib/stores/preferences.store.ts';
   import { SlideshowNavigation, SlideshowState, slideshowStore } from '#lib/stores/slideshow.store.ts';
   import { handlePromiseError } from '#lib/utils.ts';
   import { delay } from '#lib/utils/asset-utils.ts';
@@ -58,6 +59,7 @@
     mdiLink,
     mdiPlus,
     mdiPresentationPlay,
+    mdiViewGridOutline,
   } from '@mdi/js';
   import { onDestroy } from 'svelte';
   import { t } from 'svelte-i18n';
@@ -470,6 +472,17 @@
                 aria-label={$t('slideshow')}
                 onclick={handleStartSlideshow}
                 icon={mdiPresentationPlay}
+              />
+              <IconButton
+                shape="round"
+                variant="ghost"
+                color="secondary"
+                aria-label={$t('album_grid_view')}
+                onclick={() => {
+                  setAlbumPageView(album.id, AlbumPageView.Grid);
+                  return goto(`${Route.viewAlbum({ id: album.id })}/grid`);
+                }}
+                icon={mdiViewGridOutline}
               />
             {/if}
             <ActionButton action={Actions.Download} />

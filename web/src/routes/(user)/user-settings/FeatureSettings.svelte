@@ -3,6 +3,7 @@
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { createPreloadedQuery } from '#lib/queries/client.ts';
   import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
+  import { albumsDefaultToGrid } from '#lib/stores/preferences.store.ts';
   import { handleError } from '#lib/utils/handle-error.ts';
   import { AssetOrder, PersonUpdateStrategy, updateMyPreferences } from '@immich/sdk';
   import { Button, Field, NumberInput, Select, Switch, toastManager } from '@immich/ui';
@@ -96,6 +97,12 @@
                 ]}
                 bind:value={defaultAssetOrder}
               />
+            </Field>
+            <Field
+              label={$t('albums_default_to_grid_view')}
+              description={$t('albums_default_to_grid_view_description')}
+            >
+              <Switch bind:checked={$albumsDefaultToGrid} />
             </Field>
           </div>
         </SettingAccordion>
