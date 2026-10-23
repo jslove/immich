@@ -33,6 +33,7 @@
   import { getAlbumActions, getAlbumAssetsActions, isAlbumEditor, isAlbumOwner } from '$lib/services/album.service';
   import { getGlobalActions } from '$lib/services/app.service';
   import { getAssetBulkActions } from '$lib/services/asset.service';
+  import { AlbumPageView, setAlbumPageView } from '$lib/stores/preferences.store';
   import { SlideshowNavigation, SlideshowState, slideshowStore } from '$lib/stores/slideshow.store';
   import { handlePromiseError } from '$lib/utils';
   import { handleError } from '$lib/utils/handle-error';
@@ -46,6 +47,7 @@
     mdiDotsHorizontal,
     mdiDotsVertical,
     mdiImageOutline,
+    mdiViewGridOutline,
     mdiImagePlusOutline,
     mdiLink,
     mdiPlus,
@@ -468,6 +470,17 @@
                 aria-label={$t('slideshow')}
                 onclick={handleStartSlideshow}
                 icon={mdiPresentationPlay}
+              />
+              <IconButton
+                shape="round"
+                variant="ghost"
+                color="secondary"
+                aria-label={$t('album_grid_view')}
+                onclick={() => {
+                  setAlbumPageView(album.id, AlbumPageView.Grid);
+                  return goto(`${Route.viewAlbum({ id: album.id })}/grid`);
+                }}
+                icon={mdiViewGridOutline}
               />
             {/if}
             <ActionButton action={Actions.Download} />

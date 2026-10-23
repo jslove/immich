@@ -1,4 +1,5 @@
 import { persisted } from 'svelte-persisted-store';
+import { get } from 'svelte/store';
 import { browser } from '$app/environment';
 import { defaultLang } from '$lib/constants';
 import { convertBCP47, getPreferredLocale } from '$lib/utils/i18n';
@@ -122,6 +123,22 @@ export const placesViewSettings = persisted<PlacesViewSettings>('places-view-set
   groupBy: PlacesGroupBy.None,
   collapsedGroups: {},
 });
+
+export enum AlbumPageView {
+  Timeline = 'timeline',
+  Grid = 'grid',
+}
+
+export const albumsDefaultToGrid = persisted<boolean>('albums-default-to-grid', false, {});
+
+// Per-album choice, set by the view switch buttons; an album without an entry follows the default.
+export const albumPageViewOverrides = persisted<Record<string, AlbumPageView>>('album-page-view-overrides', {});
+
+export const getAlbumPageView = (albumId: string): AlbumPageView =>
+  get(albumPageViewOverrides)[albumId] ?? (get(albumsDefaultToGrid) ? AlbumPageView.Grid : AlbumPageView.Timeline);
+
+export const setAlbumPageView = (albumId: string, view: AlbumPageView) =>
+  albumPageViewOverrides.update((overrides) => ({ ...overrides, [albumId]: view }));
 
 export const showDeleteModal = persisted<boolean>('delete-confirm-dialog', true, {});
 

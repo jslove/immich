@@ -1,6 +1,7 @@
 <script lang="ts">
   import SettingAccordion from '$lib/components/shared-components/settings/SettingAccordion.svelte';
   import { authManager } from '$lib/managers/auth-manager.svelte';
+  import { albumsDefaultToGrid } from '$lib/stores/preferences.store';
   import { handleError } from '$lib/utils/handle-error';
   import { AssetOrder, PersonUpdateStrategy, updateMyPreferences } from '@immich/sdk';
   import { Button, Field, NumberInput, Select, Switch, toastManager } from '@immich/ui';
@@ -96,6 +97,12 @@
                 ]}
                 bind:value={defaultAssetOrder}
               />
+            </Field>
+            <Field
+              label={$t('albums_default_to_grid_view')}
+              description={$t('albums_default_to_grid_view_description')}
+            >
+              <Switch bind:checked={$albumsDefaultToGrid} />
             </Field>
           </div>
         </SettingAccordion>
