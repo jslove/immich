@@ -4,6 +4,7 @@
   import { createMutation, createPreloadedQuery } from '#lib/queries/client.ts';
   import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
   import { updateMyPreferencesMutation } from '#lib/queries/user.query.ts';
+  import { albumsDefaultToGrid } from '#lib/stores/preferences.store.ts';
   import { AssetOrder, PersonUpdateStrategy } from '@immich/sdk';
   import { Button, Field, NumberInput, Select, Switch } from '@immich/ui';
   import { t } from 'svelte-i18n';
@@ -91,6 +92,12 @@
                 ]}
                 bind:value={defaultAssetOrder}
               />
+            </Field>
+            <Field
+              label={$t('albums_default_to_grid_view')}
+              description={$t('albums_default_to_grid_view_description')}
+            >
+              <Switch bind:checked={$albumsDefaultToGrid} />
             </Field>
           </div>
         </SettingAccordion>

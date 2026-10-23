@@ -21,7 +21,7 @@
   import { navigate } from '#lib/utils/navigation.ts';
   import { isTimelineAsset, toTimelineAsset } from '#lib/utils/timeline-util.ts';
   import { TUNABLES } from '#lib/utils/tunables.ts';
-  import { type AssetResponseDto } from '@immich/sdk';
+  import { type AssetResponseDto, type UserResponseDto } from '@immich/sdk';
   import { modalManager, shortcuts, type ShortcutOptions } from '@immich/ui';
   import { debounce } from 'lodash-es';
   import { t } from 'svelte-i18n';
@@ -46,6 +46,7 @@
     slidingWindowOffset?: number;
     arrowNavigation?: boolean;
     allowDeletion?: boolean;
+    albumUsers?: UserResponseDto[];
   };
 
   let {
@@ -63,6 +64,7 @@
     pageHeaderOffset = 0,
     arrowNavigation = true,
     allowDeletion = true,
+    albumUsers = [],
   }: Props = $props();
 
   const navigationAssets = $derived(viewerAssets ?? assets);
@@ -361,6 +363,7 @@
             onMouseEvent={() => assetMouseEventHandler(currentAsset)}
             {showArchiveIcon}
             asset={currentAsset}
+            {albumUsers}
             selected={assetInteraction.hasSelectedAsset(currentAsset.id)}
             selectionCandidate={assetInteraction.hasSelectionCandidate(currentAsset.id)}
             thumbnailWidth={geometry.getWidth(index)}
